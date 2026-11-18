@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-harness-local",
+  "owner": {
+    "name": "Ricardo Ayala"
+  },
+  "plugins": [
+    {
+      "name": "portfolio-harness",
+      "source": "./",
+      "description": "Personal Claude Code harness: context meter, compaction/handoff nudges, /handoff."
+    }
+  ],
+  "description": "Local marketplace for the portfolio-harness plugin."
+}

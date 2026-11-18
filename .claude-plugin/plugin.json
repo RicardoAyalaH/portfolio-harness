@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-harness",
+  "version": "0.1.0",
+  "description": "Personal Claude Code harness: context-usage status line, compaction/handoff nudges, and a /handoff skill.",
+  "author": {
+    "name": "Ricardo Ayala"
+  },
+  "license": "MIT"
+}
