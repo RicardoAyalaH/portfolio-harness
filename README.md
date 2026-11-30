@@ -20,7 +20,11 @@ When usage crosses a threshold, the hook injects a short note so Claude recommen
 
 ### `/handoff` skill
 
-Writes (or updates) `HANDOFF.md` at the project root: goal, current state, decisions, open problems, key files, and next steps, so a fresh session can continue without the old conversation.
+Writes (or updates) `HANDOFF.md` at the root of the current working tree: goal, current state, decisions, open problems, key files, and next steps, so a fresh session can continue without the old conversation.
+
+- **Parallel sessions:** run each in its own [git worktree](https://git-scm.com/docs/git-worktree). Each worktree's top level is its own directory, so each gets its own handoff, stamped with its branch and path. Two sessions in the *same* worktree would still share one file; the design assumes one session per worktree.
+- **Never committed:** before writing, the skill checks `git check-ignore HANDOFF.md`. If the file isn't ignored, it adds it to the repo's local exclude file (`git rev-parse --git-path info/exclude`). That file is never committed and is shared by all worktrees, so the project's `.gitignore` stays untouched. In a worktree, `.git` is a file rather than a directory, which is why the path comes from git instead of being hard-coded.
+- **Clean-up:** `git worktree remove <path>` deletes the handoff with the worktree. An ignored `HANDOFF.md` doesn't block the removal (checked with git 2.47.0).
 
 ## Why these thresholds
 
@@ -76,3 +80,4 @@ Per-session state (window size, last nudge level) lives in `~/.claude/harness-st
 | Date | Problem | Fix |
 |---|---|---|
 | 2026-11-17 | No visibility into how full the context was; sessions degraded before I noticed | Context meter + threshold nudge + `/handoff` |
+| 2026-11-29 | A single `HANDOFF.md` at the repo root meant parallel sessions overwrote each other's handoff, and the file could be committed to a public repo | One handoff per git worktree; the skill adds it to the local `info/exclude` |
